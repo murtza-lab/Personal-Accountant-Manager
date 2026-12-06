@@ -1,0 +1,59 @@
+@model LoginLogoutSession.Models.Expense
+
+@{
+    ViewData["Title"] = "Expense Details";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3><i class="fas fa-receipt"></i> Expense Details</h3>
+        </div>
+
+        <div class="card-body">
+            <dl class="row">
+
+                <dt class="col-sm-3">
+                    Date
+                </dt>
+                <dd class="col-sm-9">
+                    @Model.ExpenseDate.ToString("dd MMM yyyy")
+                </dd>
+
+                <dt class="col-sm-3">
+                    Category
+                </dt>
+                <dd class="col-sm-9">
+                    @Model.Category
+                </dd>
+
+                <dt class="col-sm-3">
+                    Description
+                </dt>
+                <dd class="col-sm-9">
+                    @Model.Description
+                </dd>
+
+                <dt class="col-sm-3">
+                    Amount
+                </dt>
+                <dd class="col-sm-9 text-danger fw-bold">
+                    ₹ @Model.Amount.ToString("N2")
+                </dd>
+
+            </dl>
+        </div>
+
+        <div class="card-footer">
+            <a asp-action="ExpenseEdit" asp-route-id="@Model?.ExpenseId"
+               class="btn btn-warning">
+                Edit
+            </a>
+
+            <a asp-action="ExpenseIndex"
+               class="btn btn-secondary">
+                Back to List
+            </a>
+        </div>
+    </div>
+</div>

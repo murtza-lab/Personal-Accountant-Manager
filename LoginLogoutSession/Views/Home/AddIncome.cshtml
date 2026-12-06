@@ -1,0 +1,280 @@
+﻿@model LoginLogoutSession.Models.IncomeAxisBank
+
+@{
+    ViewData["Title"] = "Add Income";
+}
+
+<div class="container mt-5">
+
+    <!-- Income Entry Form -->
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header text-white p-4"
+                     style="background:linear-gradient(135deg,#16a34a,#22c55e);">
+
+                    <h2 class="mb-0">💰 Add New Income</h2>
+
+                    <small>
+                        Record income received in your Axis Bank account
+                    </small>
+
+                </div>
+
+                <div class="card-body p-5">
+
+                    <form asp-action="AddIncome" method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger"></div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-bold">
+                                    📅 Transaction Date
+                                </label>
+
+                                <input asp-for="TransactionDate"
+                                       type="date"
+                                       class="form-control form-control-lg" />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-bold">
+                                    📂 Income Source
+                                </label>
+
+                                <select asp-for="IncomeSource"
+                                        class="form-select form-select-lg">
+
+                                    <option value="">Select Source</option>
+                                    <option>Salary</option>
+                                    <option>Bonus</option>
+                                    <option>Freelancing</option>
+                                    <option>Interest</option>
+                                    <option>Investment</option>
+                                    <option>Rental Income</option>
+                                    <option>Refund</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-bold">
+                                📝 Description
+                            </label>
+
+                            <textarea asp-for="Description"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Salary Credit, Bonus Received etc."></textarea>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label fw-bold">
+                                    💵 Amount
+                                </label>
+
+                                <input asp-for="Amount"
+                                       class="form-control form-control-lg"
+                                       placeholder="Enter Amount" />
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex gap-3 mt-4">
+
+                            <button type="submit"
+                                    class="btn btn-success btn-lg">
+
+                                ✅ Save Income
+
+                            </button>
+
+                            <a asp-action="Dashboard"
+                               class="btn btn-secondary btn-lg">
+
+                                ↩ Back
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Monthly Income Calendar -->
+
+    <div class="card shadow-lg mt-4 mb-4">
+
+        <div class="card-header bg-primary text-white">
+            <h4>📅 Monthly Income Calendar</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                @foreach (var item in ViewBag.MonthlySummary)
+                {
+                    <div class="col-md-3 mb-3">
+
+                        <div class="card border-0 shadow-sm text-center"
+                             style="border-radius:15px;overflow:hidden;">
+
+                            <div class="bg-success text-white py-2">
+
+                                <h6 class="mb-0">
+                                    @(new DateTime(item.Year,
+                                                   item.Month,
+                                                   1).ToString("MMMM"))
+                                </h6>
+
+                            </div>
+
+                            <div class="p-3">
+
+                                <h3 class="text-primary">
+                                    @item.Year
+                                </h3>
+
+                                <hr />
+
+                                <h4 class="text-success fw-bold">
+                                    ₹@item.TotalIncome
+                                </h4>
+
+                                <small class="text-muted">
+                                    Total Income
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Income History -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h4 class="mb-0">
+                💰 Income History
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover table-striped">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Source</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (ViewBag.Incomes != null)
+                    {
+                        @foreach (var item in ViewBag.Incomes)
+                        {
+                            <tr>
+
+                                <td>@item.IncomeId</td>
+
+                                <td>
+                                    @item.TransactionDate.ToString("dd-MMM-yyyy")
+                                </td>
+
+                                <td>@item.IncomeSource</td>
+
+                                <td>@item.Description</td>
+
+                                <td class="text-success fw-bold">
+                                    ₹@item.Amount
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5"
+                                class="text-center text-muted">
+                                No Income Records Found
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+    .card {
+        border-radius: 20px;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 12px;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            box-shadow: 0 0 10px rgba(34,197,94,.4);
+        }
+
+    .btn {
+        border-radius: 12px;
+        min-width: 160px;
+    }
+
+</style>

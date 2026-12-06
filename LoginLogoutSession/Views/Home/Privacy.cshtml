@@ -1,0 +1,15 @@
+﻿@using Microsoft.AspNetCore.Http;
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor accessor;
+
+
+
+
+
+@{
+    ViewData["Title"] = "Privacy Policy";
+}
+<h1>@ViewData["Title"]</h1>
+
+<h4>@accessor.HttpContext.Session.GetString("MyKey")</h4>
+
+<p>Use this page to detail your site's privacy policy.</p>

@@ -1,0 +1,227 @@
+﻿@{
+    ViewData["Title"] = "Daily Expense Calendar";
+
+    int month = ViewBag.Month;
+    int year = ViewBag.Year;
+
+    var expenses = ViewBag.Expenses;
+
+    int daysInMonth = DateTime.DaysInMonth(year, month);
+
+    DateTime firstDay = new DateTime(year, month, 1);
+
+    int startDay = (int)firstDay.DayOfWeek;
+
+    int prevMonth = month == 1 ? 12 : month - 1;
+    int prevYear = month == 1 ? year - 1 : year;
+
+    int nextMonth = month == 12 ? 1 : month + 1;
+    int nextYear = month == 12 ? year + 1 : year;
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow border-0">
+
+        <div class="card-header bg-primary text-white">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <a asp-action="DailyExpenseCalendar"
+                   asp-route-month="@prevMonth"
+                   asp-route-year="@prevYear"
+                   class="btn btn-light">
+                    ⬅ Previous
+                </a>
+
+                <h3 class="mb-0">
+                    @firstDay.ToString("MMMM yyyy")
+                </h3>
+
+                <a asp-action="DailyExpenseCalendar"
+                   asp-route-month="@nextMonth"
+                   asp-route-year="@nextYear"
+                   class="btn btn-light">
+                    Next ➡
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="get" class="row mb-4">
+
+                <div class="col-md-4">
+
+                    <select name="month" class="form-select">
+
+                        @for (int m = 1; m <= 12; m++)
+                        {
+                            string monthName =
+                            System.Globalization.CultureInfo
+                            .CurrentCulture
+                            .DateTimeFormat
+                            .GetMonthName(m);
+
+                            if (m == month)
+                            {
+                                <option value="@m" selected>
+                                    @monthName
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@m">
+                                    @monthName
+                                </option>
+                            }
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <select name="year" class="form-select">
+
+                        @for (int y = 2020; y <= 2040; y++)
+                        {
+                            if (y == year)
+                            {
+                                <option value="@y" selected>
+                                    @y
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@y">
+                                    @y
+                                </option>
+                            }
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit"
+                            class="btn btn-success w-100">
+                        Go
+                    </button>
+                </div>
+
+            </form>
+
+            <table class="table table-bordered calendar-table">
+
+                <thead>
+
+                    <tr class="table-primary text-center">
+
+                        <th>Sun</th>
+                        <th>Mon</th>
+                        <th>Tue</th>
+                        <th>Wed</th>
+                        <th>Thu</th>
+                        <th>Fri</th>
+                        <th>Sat</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @{
+                        int currentDay = 1;
+
+                        for (int week = 0; week < 6; week++)
+                        {
+                            <tr>
+
+                                @for (int day = 0; day < 7; day++)
+                                {
+                                    if ((week == 0 && day < startDay)
+                                         || currentDay > daysInMonth)
+                                    {
+                                        <td></td>
+                                    }
+                                    else
+                                    {
+                                        dynamic expense =
+                                        ((IEnumerable<dynamic>)expenses)
+                                        .FirstOrDefault(x =>
+                                        ((DateOnly)x.Date).Day == currentDay);
+
+                                        <td class="calendar-cell">
+
+                                            <div class="date-number">
+                                                @currentDay
+                                            </div>
+
+                                            @if (expense != null)
+                                            {
+                                                <div class="expense-box">
+
+                                                    ₹ @expense.TotalExpense
+
+                                                </div>
+                                            }
+
+                                        </td>
+
+                                        currentDay++;
+                                    }
+                                }
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+    .calendar-table {
+        table-layout: fixed;
+    }
+
+    .calendar-cell {
+        height: 120px;
+        vertical-align: top;
+        background: white;
+    }
+
+    .date-number {
+        font-weight: bold;
+        color: #0b1f5c;
+        font-size: 18px;
+    }
+
+    .expense-box {
+        margin-top: 10px;
+        background: #ffe5e5;
+        color: #dc3545;
+        padding: 8px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .calendar-cell:hover {
+        background: #f8f9fa;
+    }
+
+</style>

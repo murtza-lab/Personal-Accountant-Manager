@@ -1,0 +1,212 @@
+﻿@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="p-4 rounded shadow text-white mb-4"
+         style="background:linear-gradient(135deg,#1e3a8a,#2563eb);">
+
+        <h2>📊 Expense Reports</h2>
+        <p class="mb-0">
+            Analyze your spending habits and financial health.
+        </p>
+
+    </div>
+
+    <!-- Summary Cards -->
+
+    <div class="row">
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h6>Total Expenses</h6>
+                    <h2 class="text-danger">@ViewBag.Amount</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h6>Total Income</h6>
+                    <h2 class="text-success">@ViewBag.TotalIncome</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h6>Total Savings</h6>
+                    <h2 class="text-primary">@ViewBag.TotalSavings</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h6>Transactions</h6>
+                    <h2 class="text-warning">@ViewBag.Trasactions </h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Category Wise Report -->
+
+    <div class="card shadow-lg mt-4">
+
+    <div class="card-header text-white"
+         style="background:#1f6feb;">
+
+        <h4 class="mb-0">
+            📁 Category Wise Expenses
+        </h4>
+
+    </div>
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+
+                <tr>
+                    <th class="ps-4">Category</th>
+                    <th>Total Expense</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in ViewBag.CategoryExpenses)
+                {
+                    <tr>
+
+                        <td class="ps-4">
+
+                            @switch(item.Category)
+                            {
+                                case "Food":
+                                    @:🍔 Food
+                                    break;
+
+                                case "Travel":
+                                    @:🚗 Travel
+                                    break;
+
+                                case "Recharge":
+                                    @:📱 Recharge
+                                    break;
+
+                                case "Shopping":
+                                    @:🛍️ Shopping
+                                    break;
+
+                                case "Rent":
+                                    @:🏠 Rent
+                                    break;
+
+                                default:
+                                    @:📌 @item.Category
+                                    break;
+                            }
+
+                        </td>
+
+                        <td class="fw-bold text-danger">
+                            ₹@item.TotalExpense
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+    <!-- Top Spending -->
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <div class="card shadow border-0 mb-4">
+
+                <div class="card-header bg-danger text-white">
+                    🔥 Highest Expense
+                </div>
+
+                <div class="card-body">
+
+                    <h3>🏠 Rent</h3>
+
+                    <h1 class="text-danger">
+                        @ViewBag.TotalRentExpense
+                    </h1>
+
+                    <p>
+                        Most spent category this month.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-success text-white">
+                    💰 Financial Health
+                </div>
+
+                <div class="card-body">
+
+                    <h1 class="@ViewBag.HealthColor fw-bold">
+                        @ViewBag.FinancialHealth
+                    </h1>
+
+                    <p class="fs-5">
+                        Savings Rate:
+                        <strong>@ViewBag.SavingsRate%</strong>
+                    </p>
+
+                    <p class="fs-5">
+                        Budget Utilization:
+                        <strong>@ViewBag.BudgetUtilization%</strong>
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+   
+</div>
+
+<style>
+
+    .card {
+        border-radius: 15px;
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+            transition: .3s;
+        }
+
+</style>

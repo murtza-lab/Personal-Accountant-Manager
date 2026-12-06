@@ -1,0 +1,126 @@
+﻿@model LoginLogoutSession.Models.UserCredential
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div style="
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    ">
+
+    <div style="
+        width:450px;
+        background:white;
+        border-radius:20px;
+        padding:40px;
+        box-shadow:0px 10px 30px rgba(0,0,0,0.2);
+        ">
+
+        <div style="text-align:center;margin-bottom:30px;">
+
+            <div style="font-size:60px;">💰</div>
+
+            <h1 style="
+                color:#1e3a8a;
+                font-weight:bold;
+                margin-top:10px;
+                ">
+                NeoX Expense Tracker
+            </h1>
+
+            <p style="color:gray;">
+                Sign in to manage your expenses
+            </p>
+
+        </div>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Message
+            </div>
+        }
+
+        <form asp-action="Login" method="post">
+
+            <div style="margin-bottom:20px;">
+                <label style="
+                    font-weight:bold;
+                    color:#334155;
+                    ">
+                    Username
+                </label>
+
+                <input asp-for="UserName"
+                       class="form-control"
+                       placeholder="Enter Username"
+                       style="
+                height:50px;
+                border-radius:10px;
+                " />
+            </div>
+
+            <div style="margin-bottom:25px;">
+                <label style="
+                    font-weight:bold;
+                    color:#334155;
+                    ">
+                    Password
+                </label>
+
+                <input asp-for="UserPassword"
+                       type="password"
+                       class="form-control"
+                       placeholder="Enter Password"
+                       style="
+                height:50px;
+                border-radius:10px;
+                " />
+            </div>
+
+            <button type="submit"
+                    style="
+                width:100%;
+                height:50px;
+                border:none;
+                border-radius:10px;
+                background:linear-gradient(135deg,#1d4ed8,#2563eb);
+                color:white;
+                font-size:18px;
+                font-weight:bold;
+                ">
+                Login
+            </button>
+            <div class="text-center mt-4">
+
+            <p style="color:#64748b; margin-bottom:0;">
+                New to NeoX?
+            </p>
+
+            <a asp-action="Registration"
+               class="btn btn-outline-primary mt-2"
+               style="border-radius:25px;">
+                🚀 Create Free Account
+            </a>
+
+        </div>
+
+        </form>
+
+        <hr />
+
+        <div style="
+            text-align:center;
+            color:#64748b;
+            font-size:14px;
+            ">
+            Expense Tracker Pro with NeoX<br />
+            Monitor • Analyze • Save • Grow
+        </div>
+
+    </div>
+
+</div>

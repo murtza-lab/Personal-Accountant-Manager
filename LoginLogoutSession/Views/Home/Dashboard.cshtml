@@ -1,0 +1,159 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid mt-4">
+
+    <!-- Welcome Section -->
+
+    <div style="background:linear-gradient(135deg,#1e3c72,#2a62ff);
+        border-radius:15px;
+        padding:30px;
+        color:white;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        box-shadow:0 8px 20px rgba(0,0,0,.15);
+        margin-bottom:25px;">
+
+        <div>
+            <h1 style="margin:0;font-size:48px;font-weight:700;">
+                Welcome Back,  @Context.Session.GetString("UserSession") 👋
+            </h1>
+
+            <p style="margin-top:10px;font-size:24px;">
+                Here's an overview of your financial activity.
+            </p>
+        </div>
+
+        <div style="width:220px;
+            background:rgba(255,255,255,0.15);
+            backdrop-filter:blur(10px);
+            border:1px solid rgba(255,255,255,0.2);
+            border-radius:20px;
+            text-align:center;
+            padding:20px;">
+
+            <div style="font-size:22px;
+                font-weight:bold;
+                color:#FFD700;">
+                @DateTime.Now.ToString("MMMM")
+            </div>
+
+            <div style="font-size:16px;
+                margin-top:5px;">
+                @DateTime.Now.ToString("dddd")
+            </div>
+
+            <div style="font-size:55px;
+                font-weight:bold;
+                line-height:1;
+                margin-top:10px;">
+                @DateTime.Now.Day
+            </div>
+
+            <div style="font-size:18px;">
+                @DateTime.Now.Year
+            </div>
+
+            <hr style="border-color:rgba(255,255,255,.3);" />
+
+            <div style="font-size:24px;
+                color:#90EE90;
+                font-weight:bold;">
+                @DateTime.Now.ToString("hh:mm tt")
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Summary Cards -->
+
+    <div class="row">
+
+        <div class="col-md-3 mb-4">
+            <div class="card border-0 shadow h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Monthly Expense</h6>
+                    <h2 class="text-danger">@ViewBag.MontlyExpense</h2>
+                    <small>Current Month</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card border-0 shadow h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Monthly Income</h6>
+                    <h2 class="text-success">@ViewBag.MonthlyIncome</h2>
+                    <small>Current Month</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card border-0 shadow h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Wallet</h6>
+                    <h2 class="text-primary">@ViewBag.AvailableBalance</h2>
+                    <small>Available Balance</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card border-0 shadow h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Transactions</h6>
+                    <h2 class="text-warning">@ViewBag.Transactions</h2>
+                    <small>This Month</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card border-0 shadow h-100">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Daily Expense</h6>
+                    <h2 class="text-danger">@ViewBag.DailyExpense</h2>
+                    <small>Current Day</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="card shadow border-0 mb-4">
+        <div class="card-header bg-primary text-white">
+            Quick Actions
+        </div>
+
+        <div class="card-body">
+
+            <a asp-action="Expensesreport" class="btn btn-success me-2">
+                ➕ Add Expense
+            </a>
+
+            <a asp-action="ViewReports" class="btn btn-info text-white me-2">
+                📊 View Reports
+            </a>
+
+            <a asp-action="AddIncome" class="btn btn-warning me-2">
+                💰 Add Income
+            </a>
+
+            <a asp-action="Logout"
+               class="btn btn-danger">
+                🚪 Logout
+            </a>
+
+        </div>
+    </div>
+
+   
+
+      
+
+</div>

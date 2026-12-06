@@ -1,0 +1,165 @@
+﻿@model LoginLogoutSession.Models.UserCredential
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div style="
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e40af,#06b6d4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    ">
+
+    <div class="row shadow-lg"
+         style="
+        width:1000px;
+        border-radius:25px;
+        overflow:hidden;
+        background:white;">
+
+        <!-- Left Side Banner -->
+
+        <div class="col-md-5 text-white"
+             style="
+            background:linear-gradient(135deg,#1e3a8a,#2563eb);
+            padding:50px;">
+
+            <h1 class="fw-bold mb-4">
+                💰 NeoX Expense Tracker
+            </h1>
+
+            <p class="fs-5">
+                Create your account and take control of your finances.
+            </p>
+
+            <hr />
+
+            <h5>✅ Expense Tracking</h5>
+            <p>Manage daily expenses smartly.</p>
+
+            <h5>📊 Reports & Analytics</h5>
+            <p>View monthly spending trends.</p>
+
+            <h5>🎯 Budget Planning</h5>
+            <p>Set and achieve savings goals.</p>
+
+            <h5>🔒 Secure Access</h5>
+            <p>Your financial data remains protected.</p>
+
+        </div>
+
+        <!-- Registration Form -->
+
+        <div class="col-md-7 p-5">
+
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-primary">
+                    Create Account
+                </h2>
+
+                <p class="text-muted">
+                    Join NeoX Today
+                </p>
+            </div>
+
+            <form asp-action="Registration" method="post">
+
+                <div class="mb-3">
+                    <label class="fw-bold">
+                        👤 Username
+                    </label>
+
+                    <input asp-for="UserName"
+                           class="form-control"
+                           placeholder="Enter Username" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-bold">
+                        📧 Email Address
+                    </label>
+
+                    <input asp-for="EmailAddress"
+                           class="form-control"
+                           placeholder="Enter Email Address" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-bold">
+                        📱 Phone Number
+                    </label>
+
+                    <input asp-for="PhoneNumber"
+                           class="form-control"
+                           placeholder="Enter Mobile Number" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-bold">
+                        💼 Occupation
+                    </label>
+
+                    <input asp-for="Occupation"
+                           class="form-control"
+                           placeholder="Software Engineer, Student etc." />
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">
+                            🔒 Password
+                        </label>
+
+                        <input asp-for="UserPassword"
+                               type="password"
+                               class="form-control"
+                               placeholder="Password" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">
+                            ✅ Confirm Password
+                        </label>
+
+                        <input asp-for="ConfirmPassword"
+                               type="password"
+                               class="form-control"
+                               placeholder="Confirm Password" />
+                    </div>
+
+                </div>
+
+                <div class="d-grid mt-3">
+
+                    <button type="submit"
+                            class="btn btn-primary btn-lg">
+
+                        🚀 Create Account
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div class="text-center mt-4">
+
+                Already have an account?
+
+                <a asp-action="Login"
+                   asp-controller="Home"
+                   class="fw-bold text-decoration-none">
+                    Login Here
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

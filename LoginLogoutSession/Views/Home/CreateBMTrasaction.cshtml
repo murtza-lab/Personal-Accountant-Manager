@@ -1,0 +1,178 @@
+@model LoginLogoutSession.Models.BorrowPaidMoney
+ 
+@{
+    ViewData["Title"] = "Add Transaction";
+}
+ 
+<div class="container py-5">
+ 
+    <div class="row justify-content-center">
+ 
+        <div class="col-lg-8">
+ 
+            <div class="card border-0 shadow-lg">
+ 
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        💰 Add New Transaction
+                    </h3>
+                    <small>
+                        Record borrowed or paid money details
+                    </small>
+                </div>
+ 
+                <div class="card-body p-4">
+ 
+                    <form asp-action="BarrowPaidMoney">
+ 
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+ 
+                        <div class="row">
+ 
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PersonName"
+                                       class="form-label fw-bold">
+                                </label>
+ 
+                                <input asp-for="PersonName"
+                                       class="form-control form-control-lg"
+                                       placeholder="Enter Person Name" />
+ 
+                                <span asp-validation-for="PersonName"
+                                      class="text-danger">
+                                </span>
+                            </div>
+ 
+                            <div class="col-md-6 mb-3">
+ 
+                                <label asp-for="TransactionType"
+                                       class="form-label fw-bold">
+                                </label>
+ 
+                                <select asp-for="TransactionType"
+                                        class="form-select form-select-lg">
+ 
+                                    <option value="">
+                                        Select Transaction Type
+                                    </option>
+ 
+                                    <option value="Borrow">
+                                        Borrow
+                                    </option>
+ 
+                                    <option value="Paid">
+                                        Paid
+                                    </option>
+ 
+                                </select>
+ 
+                                <span asp-validation-for="TransactionType"
+                                      class="text-danger">
+                                </span>
+ 
+                            </div>
+ 
+                        </div>
+ 
+                        <div class="row">
+ 
+                            <div class="col-md-6 mb-3">
+ 
+                                <label asp-for="Amount"
+                                       class="form-label fw-bold">
+                                </label>
+ 
+                                <div class="input-group">
+ 
+                                    <span class="input-group-text">
+                                        ₹
+                                    </span>
+ 
+                                    <input asp-for="Amount"
+                                           class="form-control form-control-lg"
+                                           placeholder="Enter Amount" />
+ 
+                                </div>
+ 
+                                <span asp-validation-for="Amount"
+                                      class="text-danger">
+                                </span>
+ 
+                            </div>
+ 
+                            <div class="col-md-6 mb-3">
+ 
+                                <label asp-for="TransactionDate"
+                                       class="form-label fw-bold">
+                                </label>
+ 
+                                <input asp-for="TransactionDate"
+                                       type="date"
+                                       class="form-control form-control-lg" />
+ 
+                                <span asp-validation-for="TransactionDate"
+                                      class="text-danger">
+                                </span>
+ 
+                            </div>
+ 
+                        </div>
+ 
+                        <div class="mb-3">
+ 
+                            <label asp-for="Description"
+                                   class="form-label fw-bold">
+                            </label>
+ 
+                            <textarea asp-for="Description"
+                                      rows="4"
+                                      class="form-control"
+                                      placeholder="Enter transaction details">
+</textarea>
+ 
+                            <span asp-validation-for="Description"
+                                  class="text-danger">
+                            </span>
+ 
+                        </div>
+ 
+                        @* Hide CreatedDate and set it in controller *@
+                        <input asp-for="CreatedDate" type="hidden" />
+ 
+                        <div class="d-flex gap-2 mt-4">
+ 
+                            <button type="submit"
+                                    class="btn btn-success btn-lg px-4">
+ 
+                                ✅ Save Transaction
+ 
+                            </button>
+ 
+                            <a asp-action="BarrowPaidMoney"
+                               class="btn btn-secondary btn-lg">
+ 
+                                ← Back to List
+ 
+                            </a>
+ 
+                        </div>
+ 
+                    </form>
+ 
+                </div>
+ 
+            </div>
+ 
+        </div>
+ 
+    </div>
+ 
+</div>
+ 
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

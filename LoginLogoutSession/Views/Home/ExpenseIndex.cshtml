@@ -1,0 +1,84 @@
+@model IEnumerable<LoginLogoutSession.Models.Expense>
+
+@{
+    ViewData["Title"] = "Expenses";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="fas fa-wallet"></i> Expense Management
+        </h2>
+
+        <a asp-action="Expensesreport" class="btn btn-success">
+            <i class="fas fa-plus"></i> Add Expense
+        </a>
+    </div>
+
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Expense List</h5>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-hover table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Amount (₹)</th>
+                        <th width="180">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Convert.ToDateTime(item.ExpenseDate)
+                                
+                            </td>
+
+                            <td>
+                                <span class="badge bg-info">
+                                    @item.Category
+                                </span>
+                            </td>
+
+                            <td>@item.Description</td>
+
+                            <td class="fw-bold text-danger">
+                                ₹ @item.Amount
+                            </td>
+
+                            <td>
+                                <a asp-action="ExpenseEdit"
+                                   asp-route-id="@item.ExpenseId"
+                                   class="btn btn-warning btn-sm">
+                                    Edit
+                                </a>
+
+                                <a asp-action="ExpenseDetails"
+                                   asp-route-id="@item.ExpenseId"
+                                   class="btn btn-info btn-sm text-white">
+                                    View
+                                </a>
+
+                                <a asp-action="ExpenseDelete"
+                                   asp-route-id="@item.ExpenseId"
+                                   class="btn btn-danger btn-sm">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>
