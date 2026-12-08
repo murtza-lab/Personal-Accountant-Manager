@@ -346,11 +346,57 @@ namespace LoginLogoutSession.Controllers
 
             return View();
         }//------------------------------------------- For Khata Book---------------------------------------------
+
+     
         public IActionResult BarrowPaidMoney()
         {
             var bpmoney = Read.BorrowPaidMoneys.ToList();
             return View(bpmoney);
         }
+       
+        public IActionResult BarrowPaidMoneyEdit(int id)
+        {
+            var edit = Read.BorrowPaidMoneys.Find(id);
+            return View(edit);
+        }
+        [HttpPost]
+        public IActionResult BarrowPaidMoneyEdit(BorrowPaidMoney edit)
+        {
+            Read.BorrowPaidMoneys.Update(edit);
+            Read.SaveChanges();
+            return RedirectToAction("BarrowPaidMoney");
+            
+        }
+        public IActionResult BarrowPaidMoneyDetails(int id)
+        {
+            var edit = Read.BorrowPaidMoneys.Find(id);
+            return View(edit);
+        }
+        public IActionResult BarrowPaidMoneyDelete(int id)
+        {
+            var edit = Read.BorrowPaidMoneys.Find(id);
+            return View(edit);
+        }
+        [HttpPost]
+        public IActionResult BarrowPaidMoneyDelete(BorrowPaidMoney delete)
+        {
+            Read.BorrowPaidMoneys.Remove(delete);
+            Read.SaveChanges();
+            return RedirectToAction("BarrowPaidMoney");
+        }
+        public IActionResult BarrowPaidMoneyCreate()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult BarrowPaidMoneyCreate(BorrowPaidMoney addnew)
+        {
+            Read.BorrowPaidMoneys.Add(addnew);
+            Read.SaveChanges();
+
+            return RedirectToAction("BarrowPaidMoney");
+        }
+        //-----------------------------------------------------------Khata Book End-----------------------------
         public IActionResult CreateBMTrasaction()
         {
             
